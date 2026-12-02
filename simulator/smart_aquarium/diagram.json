@@ -1,0 +1,409 @@
+{
+  "version": 1,
+  "author": "Kelompok 4F",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 14,
+      "left": 235,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "ph",
+      "top": -54,
+      "left": 29,
+      "attrs": {
+        "value": "526"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "turbidity",
+      "top": 50,
+      "left": 29,
+      "attrs": {
+        "value": "72"
+      }
+    },
+    {
+      "type": "wokwi-ds18b20",
+      "id": "temp",
+      "top": 161,
+      "left": 32,
+      "attrs": {
+        "temperature": "27.5"
+      }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "level",
+      "top": -152,
+      "left": 189,
+      "attrs": {
+        "distance": "5"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "alarm",
+      "top": -58,
+      "left": 458,
+      "attrs": {
+        "volume": "0.16"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "pullup",
+      "top": 238,
+      "left": 114,
+      "attrs": {
+        "value": "4700"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "echo1",
+      "top": -57,
+      "left": 315,
+      "attrs": {
+        "value": "1000"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "echo2",
+      "top": -29,
+      "left": 367,
+      "attrs": {
+        "value": "2000"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_refill",
+      "top": 47,
+      "left": 355,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "refill",
+      "top": 36,
+      "left": 448,
+      "attrs": {
+        "color": "green",
+        "label": "Isi"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_drain",
+      "top": 90,
+      "left": 355,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "drain",
+      "top": 79,
+      "left": 448,
+      "attrs": {
+        "color": "orange",
+        "label": "Kuras"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_heater",
+      "top": 133,
+      "left": 355,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "heater",
+      "top": 122,
+      "left": 448,
+      "attrs": {
+        "color": "yellow",
+        "label": "Pemanas"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_fan",
+      "top": 176,
+      "left": 355,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "fan",
+      "top": 165,
+      "left": 448,
+      "attrs": {
+        "color": "blue",
+        "label": "Kipas"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_alert",
+      "top": 219,
+      "left": 355,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "alert",
+      "top": 208,
+      "left": 448,
+      "attrs": {
+        "color": "red",
+        "label": "Alarm"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "ph:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "ph:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "ph:SIG",
+      "esp:34",
+      "green",
+      []
+    ],
+    [
+      "turbidity:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "turbidity:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "turbidity:SIG",
+      "esp:35",
+      "orange",
+      []
+    ],
+    [
+      "temp:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "temp:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "temp:DQ",
+      "esp:4",
+      "yellow",
+      []
+    ],
+    [
+      "temp:DQ",
+      "pullup:1",
+      "yellow",
+      []
+    ],
+    [
+      "pullup:2",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "level:VCC",
+      "esp:VIN",
+      "red",
+      []
+    ],
+    [
+      "level:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "level:TRIG",
+      "esp:5",
+      "cyan",
+      []
+    ],
+    [
+      "level:ECHO",
+      "echo1:1",
+      "blue",
+      []
+    ],
+    [
+      "echo1:2",
+      "esp:18",
+      "blue",
+      []
+    ],
+    [
+      "echo1:2",
+      "echo2:1",
+      "blue",
+      []
+    ],
+    [
+      "echo2:2",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "alarm:2",
+      "esp:27",
+      "red",
+      []
+    ],
+    [
+      "alarm:1",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "esp:TX0",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX0",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "esp:25",
+      "r_refill:1",
+      "green",
+      []
+    ],
+    [
+      "r_refill:2",
+      "refill:A",
+      "green",
+      []
+    ],
+    [
+      "refill:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "esp:26",
+      "r_drain:1",
+      "orange",
+      []
+    ],
+    [
+      "r_drain:2",
+      "drain:A",
+      "orange",
+      []
+    ],
+    [
+      "drain:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "esp:14",
+      "r_heater:1",
+      "yellow",
+      []
+    ],
+    [
+      "r_heater:2",
+      "heater:A",
+      "yellow",
+      []
+    ],
+    [
+      "heater:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "esp:33",
+      "r_fan:1",
+      "blue",
+      []
+    ],
+    [
+      "r_fan:2",
+      "fan:A",
+      "blue",
+      []
+    ],
+    [
+      "fan:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "esp:27",
+      "r_alert:1",
+      "red",
+      []
+    ],
+    [
+      "r_alert:2",
+      "alert:A",
+      "red",
+      []
+    ],
+    [
+      "alert:C",
+      "esp:GND.2",
+      "black",
+      []
+    ]
+  ],
+  "serialMonitor": {
+    "display": "always",
+    "newline": "lf"
+  }
+}

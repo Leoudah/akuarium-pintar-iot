@@ -1,0 +1,3 @@
+#pragma once
+#define AQUARIUM_TOPIC "akuarium/kelompok4f/panel"
+#define DEVICE_CONTROL_KEY "PANJANG_MINIMAL_24_KARAKTER_UNTUK_DEMO"

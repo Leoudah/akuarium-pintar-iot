@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pantau kualitas air akuarium ESP32 dan uji pengendali fuzzy Mamdani.">
+  <meta name="theme-color" content="#edf5f6">
+  <title>Akuarium Pintar</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="identity" href="./" aria-label="Beranda Akuarium Pintar"><span class="mark" aria-hidden="true">≈</span>Akuarium Pintar</a>
+    <nav aria-label="Mode dashboard">
+      <button type="button" id="demo-mode" aria-pressed="true">Simulasi</button>
+      <button type="button" id="live-mode" aria-pressed="false">Perangkat</button>
+    </nav>
+    <div class="project-links"><a class="textlink" href="https://wokwi.com/projects/482311295872676865">Wokwi</a><a class="textlink" href="https://github.com/Leoudah/akuarium-pintar-iot">GitHub</a></div>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <div><h1>Monitor akuarium</h1><p>Kualitas air, penggantian air, dan kendali suhu ESP32.</p></div>
+      <span class="connection" id="connection" role="status">Simulasi browser</span>
+    </div>
+    <div id="live-settings" class="live-settings section" hidden>
+      <form id="live-form">
+        <div><label for="mqtt-prefix">Topik perangkat MQTT</label><input id="mqtt-prefix" value="akuarium/kelompok4f/panel" autocomplete="off" spellcheck="false"></div>
+        <button class="primary" type="submit">Sambungkan</button>
+      </form>
+      <p id="live-info">Jalankan ESP32 di Wokwi untuk menerima data perangkat. Dashboard lokal juga menyimpan riwayat dan dapat meneruskan kontrol manual.</p>
+    </div>
+    <section class="overview" aria-label="Kondisi akuarium">
+      <article class="tank-panel">
+        <div class="tank-caption"><div><h2>Tangki</h2><p id="tank-depth">Kedalaman 34,8 dari 40 cm</p></div><strong id="state" class="state">IDLE</strong></div>
+        <div class="tank-view" id="tank-view">
+          <div class="vessel" role="img" id="vessel" aria-label="Ketinggian air 87 persen">
+            <div class="water" id="water"><span></span><i></i><i></i><i></i></div>
+            <div class="target-line"></div><div class="drain-line"></div>
+            <div class="level-readout"><strong id="level">87,0</strong><span>%</span></div>
+          </div>
+          <div class="tank-scale" aria-hidden="true"><span class="cap">95% pengaman</span><span class="goal">90% target</span><span class="floor">40% batas kuras</span></div>
+        </div>
+        <p id="notice" class="notice">Sistem siaga.</p>
+      </article>
+      <div class="overview-side">
+        <article class="section readings">
+          <div class="section-heading"><h2>Kualitas air</h2><span id="updated">Data simulasi</span></div>
+          <div class="metrics">
+            <div><span>Suhu</span><strong id="temperature">27,5 <small>°C</small></strong><small id="temperature-note">Target 27–28 °C</small></div>
+            <div><span>pH</span><strong id="ph">7,20</strong><small id="ph-note">Target 7,0–7,5</small></div>
+            <div><span>Kekeruhan</span><strong id="turbidity">7,0 <small>NTU</small></strong><small id="turbidity-note">Target ≤ 10 NTU</small></div>
+            <div><span>Kebutuhan ganti air</span><strong id="kga">0 <small>/ 100</small></strong><small id="kga-note">Ambang mulai ≥ 60</small></div>
+          </div>
+        </article>
+        <article class="section actuators">
+          <div class="section-heading"><h2>Aktuator</h2><span id="edge-mode">Otomatis</span></div>
+          <ul id="actuator-list" aria-label="Status aktuator"></ul>
+        </article>
+      </div>
+    </section>
+    <div class="analysis-grid">
+      <section class="section trend" aria-labelledby="trend-title">
+        <div class="section-heading"><h2 id="trend-title">Riwayat sensor</h2><label class="visually-hidden" for="metric">Variabel grafik</label><select id="metric"><option value="level">Ketinggian</option><option value="temperature">Suhu</option><option value="ph">pH</option><option value="turbidity">Kekeruhan</option></select></div>
+        <canvas id="chart" height="185" role="img" aria-label="Grafik riwayat ketinggian"></canvas>
+        <div class="chart-stats" id="chart-stats"></div>
+      </section>
+      <section class="section controls" aria-labelledby="controls-title">
+        <div class="section-heading"><h2 id="controls-title">Uji simulasi</h2><button type="button" class="subtle" id="reset">Atur ulang</button></div>
+        <div id="sim-controls">
+          <label for="scenario">Skenario uji</label><select id="scenario"></select>
+          <div id="slider-set" class="sliders"></div>
+          <div class="control-checks">
+            <label class="check"><input type="checkbox" id="auto-water" checked> Simulasikan perubahan level</label>
+            <label class="check"><input type="checkbox" id="fast-clock" checked> Percepat waktu simulasi</label>
+          </div>
+        </div>
+        <div class="mode-settings">
+          <label for="controller-mode">Mode pengendali</label><select id="controller-mode"><option value="AUTO">Otomatis</option><option value="MANUAL">Manual</option></select>
+          <div id="manual-controls" hidden></div>
+          <p class="action-message" id="action-message" role="status"></p>
+        </div>
+      </section>
+    </div>
+    <section class="section cycle-log">
+      <div class="section-heading"><h2>Log pergantian air</h2><span id="log-count"></span></div>
+      <div class="table-scroll"><table><thead><tr><th>Mulai</th><th>Status</th><th>Durasi</th><th>Pemicu</th></tr></thead><tbody id="cycles"></tbody></table></div>
+    </section>
+  </main>
+  <footer class="shell footer">Praktikum Internet of Things · Kelompok 4F</footer>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+flowchart LR
+    SENSOR["DS18B20 · HC-SR04 · potensiometer pH dan NTU"] --> EDGE["ESP32 · filter sensor · FIS Mamdani · FSM"]
+    EDGE --> OUT["Pompa isi dan kuras · pemanas · kipas · alarm"]
+    EDGE -->|"MQTT /telemetri dan /status"| MQTT["HiveMQ"]
+    MQTT --> NODE["Backend Node.js · Express"]
+    NODE --> DB["MySQL atau SQLite"]
+    NODE -->|"REST dan WebSocket"| WEB["Dashboard lokal"]
+    WEB -->|"Perintah bertanda tangan"| NODE
+    NODE -->|"MQTT /perintah"| MQTT
+    MQTT --> EDGE
+    MQTT -->|"WSS · pemantauan"| HOSTED["Dashboard melalui web"]

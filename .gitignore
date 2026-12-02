@@ -1,0 +1,8 @@
+node_modules/
+.env
+/var/
+/build/
+*.db
+*.db-shm
+*.db-wal
+simulator/smart_aquarium/device.local.h

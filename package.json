@@ -1,0 +1,23 @@
+{
+  "name": "akuarium-pintar-iot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "start": "node --experimental-sqlite --env-file-if-exists=.env server/index.js",
+    "test": "node --experimental-sqlite --test test/*.test.js",
+    "check": "node --check dist/app.js && node --check server/index.js && npm test"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "mqtt": "^5.14.1",
+    "mysql2": "^3.14.5",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "aedes": "^0.51.3"
+  }
+}
