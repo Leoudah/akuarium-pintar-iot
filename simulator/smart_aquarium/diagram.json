@@ -66,24 +66,6 @@
     },
     {
       "type": "wokwi-resistor",
-      "id": "echo1",
-      "top": -57,
-      "left": 315,
-      "attrs": {
-        "value": "1000"
-      }
-    },
-    {
-      "type": "wokwi-resistor",
-      "id": "echo2",
-      "top": -29,
-      "left": 367,
-      "attrs": {
-        "value": "2000"
-      }
-    },
-    {
-      "type": "wokwi-resistor",
       "id": "r_refill",
       "top": 47,
       "left": 355,
@@ -193,7 +175,7 @@
     ],
     [
       "ph:SIG",
-      "esp:34",
+      "esp:D34",
       "green",
       []
     ],
@@ -211,7 +193,7 @@
     ],
     [
       "turbidity:SIG",
-      "esp:35",
+      "esp:D35",
       "orange",
       []
     ],
@@ -229,7 +211,7 @@
     ],
     [
       "temp:DQ",
-      "esp:4",
+      "esp:D4",
       "yellow",
       []
     ],
@@ -259,37 +241,13 @@
     ],
     [
       "level:TRIG",
-      "esp:5",
+      "esp:D5",
       "cyan",
       []
     ],
     [
-      "level:ECHO",
-      "echo1:1",
-      "blue",
-      []
-    ],
-    [
-      "echo1:2",
-      "esp:18",
-      "blue",
-      []
-    ],
-    [
-      "echo1:2",
-      "echo2:1",
-      "blue",
-      []
-    ],
-    [
-      "echo2:2",
-      "esp:GND.2",
-      "black",
-      []
-    ],
-    [
       "alarm:2",
-      "esp:27",
+      "esp:D27",
       "red",
       []
     ],
@@ -312,7 +270,7 @@
       []
     ],
     [
-      "esp:25",
+      "esp:D25",
       "r_refill:1",
       "green",
       []
@@ -330,7 +288,7 @@
       []
     ],
     [
-      "esp:26",
+      "esp:D26",
       "r_drain:1",
       "orange",
       []
@@ -348,7 +306,7 @@
       []
     ],
     [
-      "esp:14",
+      "esp:D14",
       "r_heater:1",
       "yellow",
       []
@@ -366,7 +324,7 @@
       []
     ],
     [
-      "esp:33",
+      "esp:D33",
       "r_fan:1",
       "blue",
       []
@@ -384,7 +342,7 @@
       []
     ],
     [
-      "esp:27",
+      "esp:D27",
       "r_alert:1",
       "red",
       []
@@ -399,6 +357,12 @@
       "alert:C",
       "esp:GND.2",
       "black",
+      []
+    ],
+    [
+      "level:ECHO",
+      "esp:D18",
+      "blue",
       []
     ]
   ],
